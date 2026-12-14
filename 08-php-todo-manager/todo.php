@@ -1,0 +1,36 @@
+<?php
+// ✅ To-Do Manager — PHP (CLI, saves to todos.json)
+// Run:  php todo.php add "Finish homework"
+//       php todo.php list
+//       php todo.php done 1
+$file = __DIR__ . '/todos.json';
+$todos = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
+$command = $argv[1] ?? 'list';
+
+function save(string $file, array $todos): void {
+    file_put_contents($file, json_encode($todos, JSON_PRETTY_PRINT));
+}
+
+switch ($command) {
+    case 'add':
+        $task = $argv[2] ?? '';
+        if ($task === '') { echo "⚠️  Usage: php todo.php add \"task\"\n"; exit(1); }
+        $todos[] = ['task' => $task, 'done' => false];
+        save($file, $todos);
+        echo "✅ Added: $task\n";
+        break;
+    case 'done':
+        $index = (int)($argv[2] ?? 0) - 1;
+        if (!isset($todos[$index])) { echo "❌ No such task.\n"; exit(1); }
+        $todos[$index]['done'] = true;
+        save($file, $todos);
+        echo "🎉 Done: {$todos[$index]['task']}\n";
+        break;
+    default:
+        echo "✅ To-Do List\n";
+        if (!$todos) echo "  (empty — add one!)\n";
+        foreach ($todos as $i => $todo) {
+            $box = $todo['done'] ? '☑️' : '⬜';
+            printf("  %d. %s %s\n", $i + 1, $box, $todo['task']);
+        }
+}

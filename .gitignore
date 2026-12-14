@@ -1,0 +1,9 @@
+todos.json
+notes.txt
+bank
+pwgen
+*.class
+*.js
+!02-javascript-quiz-app/quiz.js
+bin/
+obj/

@@ -12,6 +12,12 @@ if (file_exists($file)) {
         echo "❌ todos.json is not valid JSON — fix or remove it; nothing was changed.\n";
         exit(1);
     }
+    foreach ($todos as $todo) {
+        if (!is_array($todo) || !is_string($todo['task'] ?? null) || !is_bool($todo['done'] ?? null)) {
+            echo "❌ todos.json is not a valid to-do list — fix or remove it; nothing was changed.\n";
+            exit(1);
+        }
+    }
 }
 $command = $argv[1] ?? 'list';
 

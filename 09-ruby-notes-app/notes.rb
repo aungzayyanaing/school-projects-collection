@@ -19,7 +19,9 @@ when 'search'
   keyword = (ARGV[1] || '').downcase
   found = notes.select { |n| n.downcase.include?(keyword) }
   puts found.empty? ? '🔍 No matches.' : found.map { |n| "  📌 #{n}" }
-else
+when 'list'
   puts '📝 My Notes'
   puts notes.empty? ? '  (empty)' : notes.each_with_index.map { |n, i| "  #{i + 1}. #{n}" }
+else
+  abort 'Usage: ruby notes.rb [add|list|search]'
 end

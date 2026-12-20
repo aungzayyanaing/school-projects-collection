@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"strings"
 )
@@ -38,7 +39,7 @@ func main() {
 		os.Exit(1)
 	}
 	fmt.Printf("🌤️ Weather in %s\n", w.City)
-	fmt.Printf("   Temperature : %d°C (%d°F)\n", w.TempC, w.TempC*9/5+32)
+	fmt.Printf("   Temperature : %d°C (%d°F)\n", w.TempC, int(math.Round(float64(w.TempC)*9/5 + 32)))
 	fmt.Printf("   Condition   : %s\n", w.Condition)
 	fmt.Printf("   Humidity    : %d%%\n", w.Humidity)
 }

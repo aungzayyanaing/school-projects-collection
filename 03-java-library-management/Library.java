@@ -52,6 +52,10 @@ public class Library {
     void returnBook(int id) {
         for (Book book : books) {
             if (book.getId() == id) {
+                if (!book.isBorrowed()) {
+                    System.out.println("This book was not borrowed.");
+                    return;
+                }
                 book.setBorrowed(false);
                 System.out.println("↩️  Returned: " + book);
                 return;

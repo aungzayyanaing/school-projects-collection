@@ -28,7 +28,7 @@ switch ($command) {
         echo "✅ Added: $task\n";
         break;
     case 'done':
-        $index = (int)($argv[2] ?? 0) - 1;
+        $index = preg_match('/^\d+$/', $argv[2] ?? '') === 1 ? (int)$argv[2] - 1 : -1;
         if (!isset($todos[$index])) { echo "❌ No such task.\n"; exit(1); }
         $todos[$index]['done'] = true;
         save($file, $todos);

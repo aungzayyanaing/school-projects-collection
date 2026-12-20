@@ -70,6 +70,11 @@ public class Library {
     }
 
     public static void main(String[] args) {
+        if (args.length > 0) {
+            System.err.println("Usage: java Library");
+            System.exit(1);
+        }
+
         Library library = new Library();
         library.addBook("Clean Code", "Robert C. Martin");
         library.addBook("The Pragmatic Programmer", "Hunt & Thomas");

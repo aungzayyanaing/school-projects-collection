@@ -47,7 +47,9 @@ def ask_score(subject: str) -> float:
 
 
 def main() -> None:
-    if "--demo" in sys.argv:
+        args = sys.argv[1:]
+      if args not in ([], ["--demo"]): sys.exit("Usage: python3 grade_calculator.py [--demo]")
+      if args:
         report("Aung", dict(zip(SUBJECTS, [85, 92, 78, 88, 95])))
         return
     print("🎓 Student Grade Calculator")

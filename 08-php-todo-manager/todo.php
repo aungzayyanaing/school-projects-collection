@@ -3,6 +3,7 @@
 // Run:  php todo.php add "Finish homework"
 //       php todo.php list
 //       php todo.php done 1
+
 $file = __DIR__ . '/todos.json';
 $todos = [];
 if (file_exists($file)) {
@@ -34,11 +35,16 @@ switch ($command) {
         save($file, $todos);
         echo "🎉 Done: {$todos[$index]['task']}\n";
         break;
-    default:
-        echo "✅ To-Do List\n";
+    case 'list':
+        echo "📋 To-Do List\n";
         if (!$todos) echo "  (empty — add one!)\n";
         foreach ($todos as $i => $todo) {
             $box = $todo['done'] ? '☑️' : '⬜';
             printf("  %d. %s %s\n", $i + 1, $box, $todo['task']);
         }
+        break;
+    default:
+        echo "❌ Unknown command: $command\n";
+        echo "Usage: php todo.php [add \"task\" | list | done 1]\n";
+        exit(1);
 }

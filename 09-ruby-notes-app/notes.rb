@@ -13,7 +13,12 @@ case ARGV[0]
 when 'add'
   text = ARGV[1..].join(' ').strip
   abort '⚠️  Usage: ruby notes.rb add "your note"' if text.empty?
-  File.open(FILE, 'a') { |f| f.puts(text) }
+  needs_newline = File.size(FILE).positive? &&
+                  File.binread(FILE, 1, File.size(FILE) - 1) != "\n"
+  File.open(FILE, 'a') do |f|
+    f.puts if needs_newline
+    f.puts(text)
+  end
   puts "✅ Saved: #{text}"
 when 'search'
   keyword = ARGV[1..].join(' ').strip.downcase

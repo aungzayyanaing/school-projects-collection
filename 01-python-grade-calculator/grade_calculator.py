@@ -53,10 +53,10 @@ def main() -> None:
         report("Aung", dict(zip(SUBJECTS, [85, 92, 78, 88, 95])))
         return
     print("🎓 Student Grade Calculator")
-    name = input("Student name: ").strip() or "Student"
-    scores = {subject: ask_score(subject) for subject in SUBJECTS}
-    report(name, scores)
-
+        name = input("Student name: ").strip() or "Student"
+        scores = {subject: ask_score(subject) for subject in SUBJECTS}
+        report(name, scores)
+    
 
 if __name__ == "__main__":
     try:

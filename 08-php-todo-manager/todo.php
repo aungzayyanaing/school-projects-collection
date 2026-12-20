@@ -4,7 +4,15 @@
 //       php todo.php list
 //       php todo.php done 1
 $file = __DIR__ . '/todos.json';
-$todos = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
+$todos = [];
+if (file_exists($file)) {
+    $contents = file_get_contents($file);
+    $todos = trim($contents) === '' ? [] : json_decode($contents, true);
+    if (!is_array($todos)) {
+        echo "❌ todos.json is not valid JSON — fix or remove it; nothing was changed.\n";
+        exit(1);
+    }
+}
 $command = $argv[1] ?? 'list';
 
 function save(string $file, array $todos): void {

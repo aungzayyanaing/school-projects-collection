@@ -16,7 +16,8 @@ when 'add'
   File.open(FILE, 'a') { |f| f.puts(text) }
   puts "✅ Saved: #{text}"
 when 'search'
-  keyword = (ARGV[1] || '').downcase
+  keyword = ARGV[1..].join(' ').strip.downcase
+  abort '⚠️  Usage: ruby notes.rb search <keyword>' if keyword.empty?
   found = notes.select { |n| n.downcase.include?(keyword) }
   puts found.empty? ? '🔍 No matches.' : found.map { |n| "  📌 #{n}" }
 when 'list'

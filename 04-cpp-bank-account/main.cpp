@@ -14,7 +14,11 @@ private:
 public:
     BankAccount(std::string owner, double opening)
         : owner(std::move(owner)), balance(opening) {
-        history.push_back("Opened account: " + std::to_string(opening));
+        if (!std::isfinite(balance) || balance < 0) {
+            std::cout << "⚠️  Invalid opening balance; starting at 0 Ks\n";
+            balance = 0;
+        }
+        history.push_back("Opened account: " + std::to_string(balance));
     }
 
     void deposit(double amount) {

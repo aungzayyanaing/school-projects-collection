@@ -1,5 +1,6 @@
 // 🏦 Bank Account System — C++
 // Compile & run:  g++ -std=c++17 main.cpp -o bank && ./bank
+#include <cmath>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -17,14 +18,14 @@ public:
     }
 
     void deposit(double amount) {
-        if (amount <= 0) { std::cout << "⚠️  Invalid amount.\n"; return; }
+        if (!std::isfinite(amount) || amount <= 0) { std::cout << "⚠️  Invalid amount.\n"; return; }
         balance += amount;
         history.push_back("Deposit: +" + std::to_string(amount));
         std::cout << "✅ Deposited " << amount << " Ks\n";
     }
 
     void withdraw(double amount) {
-        if (amount <= 0 || amount > balance) {
+        if (!std::isfinite(amount) || amount <= 0 || amount > balance) {
             std::cout << "❌ Withdrawal denied (balance: " << balance << " Ks)\n";
             return;
         }
@@ -44,7 +45,7 @@ int main() {
     BankAccount account("Aung", 100000);
     account.deposit(50000);
     account.withdraw(30000);
-    account.withdraw(999999);
+    account.withdraw(999999);   // denied — not enough balance
     account.statement();
     return 0;
 }

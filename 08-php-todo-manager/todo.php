@@ -25,7 +25,7 @@ function save(string $file, array $todos): void {
 
 switch ($command) {
     case 'add':
-        $task = $argv[2] ?? '';
+        $task = trim(implode(' ', array_slice($argv, 2)));
         if ($task === '') { echo "⚠️  Usage: php todo.php add \"task\"\n"; exit(1); }
         $todos[] = ['task' => $task, 'done' => false];
         save($file, $todos);

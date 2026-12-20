@@ -47,4 +47,11 @@ function play(moves: number[]): void {
   console.log(board.every((cell) => cell !== " ") ? "🤝 It's a draw!" : "Game not finished.");
 }
 
-play([0, 4, 1, 8, 2]); // X completes the top row
+declare const process: { argv: string[]; exit(code: number): never };
+
+if (process.argv.length > 2) {
+  console.error("Usage: npx tsx tic-tac-toe.ts");
+  process.exit(1);
+}
+
+play([0, 4, 1, 8, 2]); // X completes the top ro

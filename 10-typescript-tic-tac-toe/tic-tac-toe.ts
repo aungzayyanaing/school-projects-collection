@@ -44,7 +44,7 @@ function play(moves: number[]): void {
     }
     turn = turn === "X" ? "O" : "X";
   }
-  console.log("🤝 It's a draw!");
+  console.log(board.every((cell) => cell !== " ") ? "🤝 It's a draw!" : "Game not finished.");
 }
 
 play([0, 4, 1, 8, 2]); // X completes the top row

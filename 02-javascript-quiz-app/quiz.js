@@ -43,7 +43,7 @@ async function main() {
       console.log("\nInput closed — quiz ended early.");
       break;
     }
-    if (parseInt(raw, 10) - 1 === item.answer) {
+    if (raw.trim() === String(item.answer + 1)) {
       console.log("   ✅ Correct!\n");
       score++;
     } else {

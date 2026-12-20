@@ -3,7 +3,6 @@
 // Run:  php todo.php add "Finish homework"
 //       php todo.php list
 //       php todo.php done 1
-
 $file = __DIR__ . '/todos.json';
 $todos = [];
 if (file_exists($file)) {
@@ -36,7 +35,7 @@ switch ($command) {
         echo "🎉 Done: {$todos[$index]['task']}\n";
         break;
     case 'list':
-        echo "📋 To-Do List\n";
+        echo "✅ To-Do List\n";
         if (!$todos) echo "  (empty — add one!)\n";
         foreach ($todos as $i => $todo) {
             $box = $todo['done'] ? '☑️' : '⬜';

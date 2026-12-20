@@ -45,11 +45,15 @@ public:
     }
 };
 
-int main() {
-    BankAccount account("Aung", 100000);
-    account.deposit(50000);
-    account.withdraw(30000);
-    account.withdraw(999999);
-    account.statement();
-    return 0;
+int main(int argc, char* argv[]) {
+  if (argc > 1) {
+    std::cerr << "Usage: ./bank\n";
+    return 1;
+  }
+  BankAccount account("Aung", 100000);
+  account.deposit(50000);
+  account.withdraw(30000);
+  account.withdraw(999999);
+  account.statement();
+  return 0;
 }

@@ -21,7 +21,17 @@ function grade(score, total) {
 async function main() {
   const demo = process.argv.includes("--demo");
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const ask = (text) => new Promise((resolve) => rl.question(text, resolve));
+  // If input closes (EOF) while waiting, resolve with null instead of
+  // leaving the promise pending and exiting without the final score.
+  const ask = (text) =>
+    new Promise((resolve) => {
+      const onClose = () => resolve(null);
+      rl.once("close", onClose);
+      rl.question(text, (answer) => {
+        rl.removeListener("close", onClose);
+        resolve(answer);
+      });
+    });
   let score = 0;
 
   console.log("🧠 Quiz App — answer with 1, 2 or 3\n");
@@ -29,6 +39,10 @@ async function main() {
     console.log(`Q${i + 1}. ${item.q}`);
     item.options.forEach((opt, j) => console.log(`   ${j + 1}) ${opt}`));
     const raw = demo ? String(item.answer + 1) : await ask("Your answer: ");
+    if (raw === null) {
+      console.log("\nInput closed — quiz ended early.");
+      break;
+    }
     if (parseInt(raw, 10) - 1 === item.answer) {
       console.log("   ✅ Correct!\n");
       score++;

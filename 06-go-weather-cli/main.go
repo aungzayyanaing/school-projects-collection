@@ -24,6 +24,10 @@ var data = map[string]Weather{
 }
 
 func main() {
+	if len(os.Args) > 2 {
+		fmt.Fprintln(os.Stderr, "Usage: go run main.go [city]")
+		os.Exit(1)
+	}
 	city := "yangon"
 	if len(os.Args) > 1 {
 		city = strings.ToLower(os.Args[1])

@@ -14,11 +14,17 @@ fn next_random(seed: &mut u64) -> u64 {
 }
 
 fn main() {
-    let length: usize = env::args()
-        .nth(1)
-        .and_then(|s| s.parse().ok())
-        .unwrap_or(16)
-        .clamp(6, 64);
+    let length: usize = match env::args().nth(1) {
+        Some(value) => match value.parse() {
+            Ok(length) => length,
+            Err(_) => {
+                eprintln!("Usage: pwgen [length]");
+                std::process::exit(1);
+            }
+        },
+        None => 16,
+    };
+    let length = length.clamp(6, 64);
 
     let charset: Vec<char> =
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*"

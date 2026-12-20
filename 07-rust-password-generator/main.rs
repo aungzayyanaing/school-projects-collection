@@ -14,12 +14,22 @@ fn next_random(seed: &mut u64) -> u64 {
 }
 
 fn main() {
-    let args: Vec<String> = env::args().collect();
-    if args.len() > 2 {
+    let args: Vec<String> = match env::args_os()
+        .skip(1)
+        .map(|arg| arg.into_string())
+        .collect::<Result<_, _>>()
+    {
+        Ok(args) => args,
+        Err(_) => {
+            eprintln!("Usage: pwgen [length]");
+            std::process::exit(1);
+        }
+    };
+    if args.len() > 1 {
         eprintln!("Usage: pwgen [length]");
         std::process::exit(1);
     }
-    let length: usize = match args.get(1) {
+    let length: usize = match args.get(0) {
         Some(value) => match value.parse() {
             Ok(length) => length,
             Err(_) => {

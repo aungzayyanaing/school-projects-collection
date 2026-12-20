@@ -16,7 +16,11 @@ if (file_exists($file)) {
 $command = $argv[1] ?? 'list';
 
 function save(string $file, array $todos): void {
-    file_put_contents($file, json_encode($todos, JSON_PRETTY_PRINT));
+    $json = json_encode($todos, JSON_PRETTY_PRINT);
+    if ($json === false || @file_put_contents($file, $json) === false) {
+        echo "❌ Could not save tasks to todos.json.\n";
+        exit(1);
+    }
 }
 
 switch ($command) {

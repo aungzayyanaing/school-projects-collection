@@ -38,7 +38,8 @@ switch ($command) {
         save($file, $todos);
         echo "✅ Added: $task\n";
         break;
-    case 'done':
+case 'done':
+        if (isset($argv[3])) { echo "⚠️  Usage: php todo.php done 1\n"; exit(1); }
         $index = preg_match('/^\d+$/', $argv[2] ?? '') === 1 ? (int)$argv[2] - 1 : -1;
         if (!isset($todos[$index])) { echo "❌ No such task.\n"; exit(1); }
         $todos[$index]['done'] = true;
@@ -46,6 +47,7 @@ switch ($command) {
         echo "🎉 Done: {$todos[$index]['task']}\n";
         break;
     case 'list':
+        if (isset($argv[2])) { echo "⚠️  Usage: php todo.php list\n"; exit(1); }
         echo "✅ To-Do List\n";
         if (!$todos) echo "  (empty — add one!)\n";
         foreach ($todos as $i => $todo) {

@@ -6,7 +6,7 @@ FILE = File.join(__dir__, 'notes.txt')
 File.write(FILE, '') unless File.exist?(FILE)
 
 def notes
-  File.readlines(FILE, chomp: true).reject(&:empty?)
+  File.readlines(FILE, chomp: true).map(&:scrub).reject(&:empty?)
 end
 
 case ARGV[0]

@@ -45,7 +45,7 @@ int main() {
     BankAccount account("Aung", 100000);
     account.deposit(50000);
     account.withdraw(30000);
-    account.withdraw(999999);   // denied — not enough balance
+    account.withdraw(999999);    // denied — not enough balance
     account.statement();
     return 0;
 }

@@ -19,7 +19,13 @@ function grade(score, total) {
 }
 
 async function main() {
-  const demo = process.argv.includes("--demo");
+  const args = process.argv.slice(2);
+    if (args.length > 1 || (args.length === 1 && args[0] !== "--demo")) {
+      console.error("Usage: node quiz.js [--demo]");
+        process.exitCode = 1;
+      return;
+    }
+    const demo = process.argv.includes("--demo");
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   // If input closes (EOF) while waiting, resolve with null instead of
   // leaving the promise pending and exiting without the final score.

@@ -9,8 +9,14 @@ record Expense(string Category, string Note, decimal Amount);
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
+        if (args.Length > 0)
+        {
+            Console.Error.WriteLine("Usage: dotnet run");
+            Environment.Exit(1);
+        }
+
         var expenses = new List<Expense>
         {
             new("Food", "Lunch", 6500m),

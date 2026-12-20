@@ -11,7 +11,7 @@ end
 
 case ARGV[0]
 when 'add'
-  text = ARGV[1..].join(' ')
+  text = ARGV[1..].join(' ').strip
   abort '⚠️  Usage: ruby notes.rb add "your note"' if text.empty?
   File.open(FILE, 'a') { |f| f.puts(text) }
   puts "✅ Saved: #{text}"

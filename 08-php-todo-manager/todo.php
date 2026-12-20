@@ -34,11 +34,16 @@ switch ($command) {
         save($file, $todos);
         echo "🎉 Done: {$todos[$index]['task']}\n";
         break;
-    default:
+    case 'list':
         echo "✅ To-Do List\n";
         if (!$todos) echo "  (empty — add one!)\n";
         foreach ($todos as $i => $todo) {
             $box = $todo['done'] ? '☑️' : '⬜';
             printf("  %d. %s %s\n", $i + 1, $box, $todo['task']);
         }
+        break;
+    default:
+        echo "❌ Unknown command: $command\n";
+        echo "Usage: php todo.php [add \"task\" | list | done 1]\n";
+        exit(1);
 }

@@ -18,6 +18,7 @@ if (file_exists($file)) {
             exit(1);
         }
     }
+    $todos = array_values($todos);    
 }
 $command = $argv[1] ?? 'list';
 

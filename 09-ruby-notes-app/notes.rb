@@ -3,22 +3,32 @@
 #       ruby notes.rb list
 #       ruby notes.rb search notebook
 FILE = File.join(__dir__, 'notes.txt')
-File.write(FILE, '') unless File.exist?(FILE)
+begin
+  File.write(FILE, '') unless File.exist?(FILE)
+rescue SystemCallError
+  abort '⚠️  Could not create notes.txt. Nothing was changed.'
+end
 
 def notes
   File.readlines(FILE, chomp: true).map(&:scrub).reject(&:empty?)
+rescue SystemCallError
+  abort '⚠️  Could not read notes.txt. Nothing was changed.'
 end
 
 case ARGV[0]
 when 'add'
   text = ARGV[1..].join(' ').strip
   abort '⚠️  Usage: ruby notes.rb add "your note"' if text.empty?
-    abort 'Notes must be a single line.' if text.include?("\n")
-  needs_newline = File.size(FILE).positive? &&
-                  File.binread(FILE, 1, File.size(FILE) - 1) != "\n"
-  File.open(FILE, 'a') do |f|
-    f.puts if needs_newline
-    f.puts(text)
+  abort 'Notes must be a single line.' if text.include?("\n")
+  begin
+    needs_newline = File.size(FILE).positive? &&
+                    File.binread(FILE, 1, File.size(FILE) - 1) != "\n"
+    File.open(FILE, 'a') do |f|
+      f.puts if needs_newline
+      f.puts(text)
+    end
+  rescue SystemCallError
+    abort '⚠️  Could not save the note to notes.txt.'
   end
   puts "✅ Saved: #{text}"
 when 'search'

@@ -31,6 +31,7 @@ public class Library {
     private final List<Book> books = new ArrayList<>();
 
     void addBook(String title, String author) {
+        if (title == null || title.isBlank() || author == null || author.isBlank()) return;
         books.add(new Book(books.size() + 1, title, author));
     }
 

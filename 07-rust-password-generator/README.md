@@ -12,7 +12,7 @@ rustc main.rs -o pwgen && ./pwgen 16
 
 ## 🪜 Step by step — how it works
 
-1. Length comes from the command line (default 16, clamped 6–64).
+1. Length comes from the command line (default 16, must be 6–64).
 2. A xorshift64 generator is seeded from operating-system randomness.
 3. Characters are picked from letters, digits and symbols.
 4. The password is built with an iterator and printed.

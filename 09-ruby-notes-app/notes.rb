@@ -17,7 +17,7 @@ end
 
 case ARGV[0]
 when 'add'
-  text = ARGV[1..].join(' ').strip
+  text = ARGV[1..].join(' ').scrub.strip
   abort '⚠️  Usage: ruby notes.rb add "your note"' if text.empty?
   abort 'Notes must be a single line.' if text.include?("\n") || text.include?("\r")
   begin
@@ -32,7 +32,7 @@ when 'add'
   end
   puts "✅ Saved: #{text}"
 when 'search'
-  keyword = ARGV[1..].join(' ').strip.downcase
+  keyword = ARGV[1..].join(' ').scrub.strip.downcase
   abort '⚠️  Usage: ruby notes.rb search <keyword>' if keyword.empty?
   found = notes.select { |n| n.downcase.include?(keyword) }
   puts found.empty? ? '🔍 No matches.' : found.map { |n| "  📌 #{n}" }

@@ -38,7 +38,7 @@ def report(name: str, scores: dict) -> None:
 def ask_score(subject: str) -> float:
     while True:
         try:
-            value = float(input(f"  {subject} score (0-100): "))
+            value = float(input(f"	{subject} score (0-100): "))
             if 0 <= value <= 100:
                 return value
             print("  ⚠️  Please enter a number between 0 and 100.")
@@ -47,16 +47,16 @@ def ask_score(subject: str) -> float:
 
 
 def main() -> None:
-        args = sys.argv[1:]
-      if args not in ([], ["--demo"]): sys.exit("Usage: python3 grade_calculator.py [--demo]")
-      if args:
+    args = sys.argv[1:]
+    if args not in ([], ["--demo"]): sys.exit("Usage: python3 grade_calculator.py [--demo]")
+    if args:
         report("Aung", dict(zip(SUBJECTS, [85, 92, 78, 88, 95])))
         return
     print("🎓 Student Grade Calculator")
-        name = input("Student name: ").strip() or "Student"
-        scores = {subject: ask_score(subject) for subject in SUBJECTS}
-        report(name, scores)
-    
+    name = input("Student name: ").strip() or "Student"
+    scores = {subject: ask_score(subject) for subject in SUBJECTS}
+    report(name, scores)
+
 
 if __name__ == "__main__":
     try:

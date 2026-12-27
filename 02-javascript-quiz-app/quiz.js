@@ -19,7 +19,13 @@ function grade(score, total) {
 }
 
 async function main() {
-  const demo = process.argv.includes("--demo");
+  const args = process.argv.slice(2);
+  if (args.length > 1 || (args.length === 1 && args[0] !== "--demo")) {
+    console.error("Usage: node quiz.js [--demo]");
+    process.exitCode = 1;
+    return;
+  }
+  const demo = args[0] === "--demo";
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   // If input closes (EOF) while waiting, resolve with null instead of
   // leaving the promise pending and exiting without the final score.
@@ -33,11 +39,11 @@ async function main() {
       });
     });
   let score = 0;
-
-  console.log("🧠 Quiz App — answer with 1, 2 or 3\n");
+  
+console.log("🧠 Quiz App — answer with 1, 2 or 3\n");
   for (const [i, item] of QUESTIONS.entries()) {
     console.log(`Q${i + 1}. ${item.q}`);
-    item.options.forEach((opt, j) => console.log(`   ${j + 1}) ${opt}`));
+    item.options.forEach((opt, j) => console.log(` ${j + 1}) ${opt}`));
     const raw = demo ? String(item.answer + 1) : await ask("Your answer: ");
     if (raw === null) {
       console.log("\nInput closed — quiz ended early.");

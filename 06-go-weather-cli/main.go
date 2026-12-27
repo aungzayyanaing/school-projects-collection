@@ -31,7 +31,7 @@ func main() {
 	}
 	city := "yangon"
 	if len(os.Args) > 1 {
-		city = strings.ToLower(os.Args[1])
+		city = strings.ToLower(strings.TrimSpace(os.Args[1]))
 	}
 	w, ok := data[city]
 	if !ok {

@@ -1,5 +1,5 @@
 // 💸 Expense Tracker — C#
-// Run:  dotnet new console -o . --force && dotnet run
+// Run: dotnet run
 // (or paste into any C# console project)
 using System;
 using System.Collections.Generic;

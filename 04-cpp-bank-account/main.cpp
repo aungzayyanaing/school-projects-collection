@@ -22,7 +22,7 @@ public:
     }
 
     void deposit(double amount) {
-        if (!std::isfinite(amount) || amount <= 0) { std::cout << "⚠️  Invalid amount.\n"; return; }
+        if (!std::isfinite(amount) || amount <= 0 || !std::isfinite(balance + amount)) { std::cout << "⚠️  Invalid amount.\n"; return; }
         balance += amount;
         history.push_back("Deposit: +" + std::to_string(amount));
         std::cout << "✅ Deposited " << amount << " Ks\n";

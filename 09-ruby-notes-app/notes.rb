@@ -26,6 +26,7 @@ when 'search'
   found = notes.select { |n| n.downcase.include?(keyword) }
   puts found.empty? ? '🔍 No matches.' : found.map { |n| "  📌 #{n}" }
 when 'list'
+  abort 'Usage: ruby notes.rb list' if ARGV.length > 1
   puts '📝 My Notes'
   puts notes.empty? ? '  (empty)' : notes.each_with_index.map { |n, i| "  #{i + 1}. #{n}" }
 else

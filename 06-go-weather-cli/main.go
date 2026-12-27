@@ -35,7 +35,7 @@ func main() {
 	}
 	w, ok := data[city]
 	if !ok {
-		fmt.Printf("❌ No data for %q. Try: Yangon, Mandalay, Naypyidaw, Bagan, Taunggyi\n", city)
+		fmt.Fprintf(os.Stderr, "❌ No data for %q. Try: Yangon, Mandalay, Naypyidaw, Bagan, Taunggyi\n", city)
 		os.Exit(1)
 	}
 	fmt.Printf("🌤️ Weather in %s\n", w.City)

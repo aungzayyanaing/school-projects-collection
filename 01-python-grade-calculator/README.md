@@ -7,7 +7,7 @@ Enter subject scores and get a full report card: total, average, letter grade an
 ## ▶️ How to run
 
 ```bash
-python3 grade_calculator.py --demo
+python3 grade_calculator.py
 ```
 
 ## 🪜 Step by step — how it works

@@ -39,7 +39,7 @@ fn main() {
         },
         None => 16,
     };
-    let length = length.clamp(6, 64);
+    if !(6..=64).contains(&length) { eprintln!("Usage: pwgen [length]"); std::process::exit(1); }
 
     let charset: Vec<char> =
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*"

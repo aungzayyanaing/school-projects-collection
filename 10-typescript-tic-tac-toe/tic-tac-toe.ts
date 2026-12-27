@@ -33,7 +33,7 @@ function play(moves: number[]): void {
   let turn: Player = "X";
   console.log("❌⭕ Tic-Tac-Toe\n");
   for (const move of moves) {
-    if (board[move] !== " ") continue;
+    if (!Number.isInteger(move) || move < 0 || move > 8 || board[move] !== " ") throw new Error(`Invalid move: ${move}`);
     board[move] = turn;
     console.log(`${turn} plays position ${move + 1}`);
     printBoard(board);

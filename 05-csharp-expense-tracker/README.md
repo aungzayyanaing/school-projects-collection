@@ -18,9 +18,10 @@ dotnet run
 4. `MaxBy` finds the biggest single expense.
 5. Results print as a clean table in Ks.
 
-## 📁 File
+## 📁 Files
 
-- `Program.cs` — the whole project in one clean file.
+- `Program.cs` — the expense tracker code.
+- `ExpenseTracker.csproj` — the .NET project file required by `dotnet run`.
 
 ---
 

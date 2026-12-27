@@ -4,12 +4,13 @@
 #       ruby notes.rb search notebook
 FILE = File.join(__dir__, 'notes.txt')
 begin
-  File.write(FILE, '') unless File.exist?(FILE)
+  File.write(FILE, '') unless File.exist?(FILE) || ARGV[0] != 'add'
 rescue SystemCallError
   abort '⚠️  Could not create notes.txt. Nothing was changed.'
 end
 
 def notes
+  return [] unless File.exist?(FILE)
   File.readlines(FILE, chomp: true).map(&:scrub).reject(&:empty?)
 rescue SystemCallError
   abort '⚠️  Could not read notes.txt. Nothing was changed.'

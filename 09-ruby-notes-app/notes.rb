@@ -19,7 +19,7 @@ case ARGV[0]
 when 'add'
   text = ARGV[1..].join(' ').strip
   abort '⚠️  Usage: ruby notes.rb add "your note"' if text.empty?
-  abort 'Notes must be a single line.' if text.include?("\n")
+  abort 'Notes must be a single line.' if text.include?("\n") || text.include?("\r")
   begin
     needs_newline = File.size(FILE).positive? &&
                     File.binread(FILE, 1, File.size(FILE) - 1) != "\n"
